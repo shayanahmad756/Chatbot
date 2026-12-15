@@ -29,12 +29,6 @@ A conversational assistant powered by LangGraph and Groq, with a React + Vite fr
 
 ## Screenshots
 
-### Chat interface
-
-<img width="959" height="441" alt="image" src="https://github.com/user-attachments/assets/0427045d-82dd-4b8d-9898-49f86fbce98d" />
-
-
-
 ### Conversation memory
 <img width="959" height="434" alt="image" src="https://github.com/user-attachments/assets/cc8f19f7-accc-464f-a3cd-9ec51ff88948" />
 
