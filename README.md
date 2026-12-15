@@ -1,19 +1,14 @@
-# ChatGPT
+# Chatbot
 
-A conversational assistant powered by LangGraph and Groq, with a React + Vite frontend connected to a FastAPI backend. The existing Streamlit app remains available during the transition.
+A chatbot built with LangGraph and Groq. It has a React + Vite frontend, a FastAPI backend, and a Streamlit app that still works.
 
 ## Features
 
-- Chat interface built with React and Vite
-- FastAPI chat API with streamed replies
-- Saved conversations backed by the existing SQLite chat history
-- Temporary chats that are not persisted
-- DuckDuckGo search with five-minute in-memory result caching
-- Existing Streamlit chat interface during migration
-- Word-by-word replies
-- Conversation memory that survives restarts
-- Multiple conversations, separated by chat name
-- Optional execution tracing with LangSmith
+- Streamed replies
+- Conversations saved to SQLite, separated by chat name, and kept across restarts
+- Temporary chats that are not saved
+- DuckDuckGo web search with a five-minute in-memory cache
+- Optional LangSmith tracing
 
 ## Tech stack
 
@@ -21,39 +16,38 @@ A conversational assistant powered by LangGraph and Groq, with a React + Vite fr
 |---|---|
 | Workflow | LangGraph |
 | Model | `openai/gpt-oss-120b` on Groq |
-| Frontend | React + Vite |
+| Frontend | React + Vite (Streamlit also available) |
 | API | FastAPI |
-| Existing frontend | Streamlit |
 | Memory | SQLite |
 | Tracing | LangSmith |
 
-## Screenshots
+## Screenshot
 
-### Conversation memory
-<img width="959" height="434" alt="image" src="https://github.com/user-attachments/assets/cc8f19f7-accc-464f-a3cd-9ec51ff88948" />
+<img width="959" height="434" alt="Conversation memory screenshot" src="https://github.com/user-attachments/assets/cc8f19f7-accc-464f-a3cd-9ec51ff88948" />
 
 ## Getting started
 
 ### Prerequisites
 
-- Python 3.10 or newer
+- Python 3.10+
+- Node.js and npm
 - Git
 - A Groq API key
 - A LangSmith API key (optional)
 
-### Installation (Windows PowerShell)
+### Install (Windows PowerShell)
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/langgraph-chatbot.git
-cd langgraph-chatbot
+git clone https://github.com/shayanahmad756/chatbot.git
+cd chatbot
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### Configuration
+### Configure
 
-Create a file named `.env` in the project folder:
+Create a `.env` file in the project root:
 
 ```
 GROQ_API_KEY=your_groq_key
@@ -61,12 +55,14 @@ GROQ_API_KEY=your_groq_key
 # Optional: LangSmith tracing
 LANGSMITH_TRACING=true
 LANGSMITH_API_KEY=your_langsmith_key
-LANGSMITH_PROJECT=langgraph-chatbot
+LANGSMITH_PROJECT=chatbot
 ```
 
-Leave out the LangSmith lines if you don't want tracing. Never commit this file.
+Omit the LangSmith lines to disable tracing. Do not commit this file.
 
-## React + FastAPI application
+## Run
+
+### React + FastAPI
 
 Start the API from the project root:
 
@@ -82,25 +78,21 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Open the Vite URL shown in the terminal (usually http://localhost:5173). The frontend proxies API requests to `http://127.0.0.1:8000`.
+Open the URL Vite prints (usually http://localhost:5173). It proxies API requests to `http://127.0.0.1:8000`.
 
-From the `frontend` directory, build the frontend for production with:
+Production build, from `frontend/`:
 
 ```powershell
 npm.cmd run build
 ```
 
-Run the backend tests from the project root with:
+Backend tests, from the project root:
 
 ```powershell
 python -m unittest discover -s backend/tests -v
 ```
 
-## Existing Streamlit app
-
-The Streamlit app remains available while the React frontend and API are being integrated.
-
-Run the web app:
+### Streamlit
 
 ```powershell
 python -m streamlit run app.py
@@ -108,30 +100,32 @@ python -m streamlit run app.py
 
 Then open http://localhost:8501.
 
-Or chat in the terminal (type `exit` to quit):
+### Terminal
 
 ```powershell
 python chatbot.py
 ```
 
+Type `exit` to quit.
+
 ## Project structure
 
 ```
-langgraph-chatbot/
+chatbot/
 ├── backend/
 │   ├── app/
-│   │   ├── controllers/  # FastAPI route handlers
-│   │   ├── core/         # Configuration and environment
-│   │   ├── models/       # Request and response schemas
-│   │   ├── repositories/ # LangGraph checkpoint access
-│   │   ├── services/     # Chat orchestration and graph
-│   │   └── main.py       # FastAPI application
+│   │   ├── controllers/   # Route handlers
+│   │   ├── core/          # Config and environment
+│   │   ├── models/        # Request/response schemas
+│   │   ├── repositories/  # LangGraph checkpoint access
+│   │   ├── services/      # Chat logic and graph
+│   │   └── main.py        # FastAPI app
 │   └── tests/
-├── frontend/             # React + Vite application
-├── api.py                # Compatibility entry point
-├── app.py                # Existing Streamlit frontend
-├── chatbot.py            # Compatibility exports and CLI
-├── requirements.txt      # Python dependencies
+├── frontend/              # React + Vite app
+├── api.py                 # Compatibility entry point
+├── app.py                 # Streamlit app
+├── chatbot.py             # Compatibility exports and CLI
+├── requirements.txt
 └── README.md
 ```
 
@@ -141,9 +135,9 @@ langgraph-chatbot/
 START → chat → END
 ```
 
-The `chat` node sends the conversation history to the model. LangGraph saves each conversation to `chat_memory.db`, identified by its chat name.
+The `chat` node sends the conversation history to the model. LangGraph stores each conversation in `chat_memory.db`, keyed by chat name.
 
 ## Limitations
 
-- The full history is sent with every message, so very long chats can hit token limits.
-- There is no user login. Anyone using the app can open any chat name.
+- The full history is sent with every message, so long chats can hit token limits.
+- There is no login. Anyone can open any chat by name.
